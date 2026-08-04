@@ -1,266 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>House Price Prediction Platform</title>
-  <!-- Bootstrap 5 CSS CDN -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <style>
-    :root {
-      --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-      --accent-glow: rgba(37, 99, 235, 0.15);
-    }
-    body {
-      background-color: #f8fafc;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: #0f172a;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    .main-header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 1.5rem 0;
-    }
-    .header-title {
-      font-weight: 700;
-      color: #0f172a;
-      letter-spacing: -0.02em;
-    }
-    .card-custom {
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
-      background: #ffffff;
-    }
-    .form-label {
-      font-weight: 600;
-      font-size: 0.875rem;
-      color: #334155;
-      margin-bottom: 0.5rem;
-    }
-    .form-control, .form-select {
-      border-radius: 0.625rem;
-      border: 1px solid #cbd5e1;
-      padding: 0.75rem 1rem;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
-    }
-    .form-control:focus, .form-select:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 4px var(--accent-glow);
-    }
-    .btn-estimate {
-      background: var(--primary-gradient);
-      border: none;
-      border-radius: 0.625rem;
-      padding: 0.875rem 1.5rem;
-      font-weight: 600;
-      font-size: 1rem;
-      color: #ffffff;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-estimate:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.4);
-      color: #ffffff;
-    }
-    .btn-estimate:active {
-      transform: translateY(0);
-    }
-    .result-alert {
-      border-radius: 0.875rem;
-      border: 1px solid #bbf7d0;
-      background: #f0fdf4;
-      color: #166534;
-      padding: 1.5rem;
-    }
-    .price-display {
-      font-size: 2.25rem;
-      font-weight: 800;
-      color: #15803d;
-      letter-spacing: -0.03em;
-    }
-    .feature-badge {
-      background: #f1f5f9;
-      color: #475569;
-      font-weight: 500;
-      font-size: 0.8rem;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.375rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction Platform</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .navbar {
+            background: rgba(15, 32, 39, 0.85);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2c3e50;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .carousel-item img {
+            height: 480px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid #ced4da;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 0.25rem rgba(41, 128, 185, 0.25);
+            border-color: #2980b9;
+        }
+
+        .btn-predict {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.4);
+            color: #fff;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #2980b9, #6dd5fa);
+            color: #ffffff;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(41, 128, 185, 0.3);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Header Section -->
-  <header class="main-header mb-4">
-    <div class="container text-center">
-      <h1 class="header-title display-6 mb-1">🏠 House Price Prediction Platform</h1>
-      <p class="text-muted mb-0">Estimate property market values using our trained Machine Learning pipeline</p>
-    </div>
-  </header>
-
-  <!-- Main Container -->
-  <main class="container my-auto pb-5" style="max-width: 800px;">
-
-    <!-- Prediction Result Banner -->
-    {% if prediction_text %}
-    <div class="result-alert card-custom mb-4 text-center animate-fade-in" id="prediction-result">
-      <div class="d-flex align-items-center justify-content-center gap-2 mb-1">
-        <i class="bi bi-check-circle-fill text-success fs-5"></i>
-        <span class="text-uppercase fw-bold text-success fs-7 tracking-wider">Estimated Valuation Result</span>
-      </div>
-      <div class="price-display my-1" id="predicted-price-value">{{ prediction_text }}</div>
-      <p class="text-muted small mb-0">Based on Scikit-Learn Pipeline model trained on market features</p>
-    </div>
-    {% endif %}
-
-    <!-- Error Alert -->
-    {% if error_text %}
-    <div class="alert alert-danger card-custom mb-4" role="alert" id="prediction-error">
-      <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ error_text }}
-    </div>
-    {% endif %}
-
-    <!-- Input Form Card -->
-    <div class="card card-custom p-4 p-md-5">
-      <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-3">
-        <div>
-          <h2 class="h5 fw-bold mb-1">Property Specifications</h2>
-          <span class="text-muted small">Fill in property details below to calculate valuation</span>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fa-solid fa-house-chimney me-2 text-warning"></i>RealEstate ML Predictor
+            </a>
         </div>
-        <span class="badge bg-primary-subtle text-primary fw-medium px-3 py-2 rounded-pill">
-          <i class="bi bi-cpu me-1"></i> ML Pipeline v1.0
-        </span>
-      </div>
+    </nav>
 
-      <form action="/predict" method="POST" id="price-form">
-        <div class="row g-3">
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row g-4 align-items-center">
+            
+            <!-- Left Side: Sliding Images Carousel -->
+            <div class="col-lg-6">
+                <div id="propertyCarousel" class="carousel slide carousel-fade shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="0" class="active"></button>
+                        <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="1"></button>
+                        <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="2"></button>
+                    </div>
+                    
+                    <div class="carousel-inner">
+                        <div class="carousel-item active" data-bs-interval="3500">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Modern Luxury House">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5 class="fw-bold text-warning">Modern Architectural Villas</h5>
+                                <p class="small">Accurate valuation powered by Machine Learning.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="3500">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Suburban Home">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5 class="fw-bold text-warning">Suburban Living Spaces</h5>
+                                <p class="small">Evaluate property trends across different neighborhoods.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item" data-bs-interval="3500">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Luxury Interior">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5 class="fw-bold text-warning">Smart Real Estate Insights</h5>
+                                <p class="small">Enter square footage, bedrooms, and age for instant results.</p>
+                            </div>
+                        </div>
+                    </div>
 
-          <!-- Square Footage Input -->
-          <div class="col-md-6">
-            <label for="SqFt" class="form-label">
-              <i class="bi bi-bounding-box-circles text-primary me-1"></i> Square Footage (SqFt)
-            </label>
-            <input 
-              type="number" 
-              class="form-control" 
-              id="SqFt" 
-              name="SqFt" 
-              placeholder="e.g. 2400" 
-              min="100" 
-              max="15000" 
-              step="10" 
-              value="{{ form_data.SqFt if form_data else '2200' }}" 
-              required
-            >
-          </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#propertyCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#propertyCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
 
-          <!-- Property Age Input -->
-          <div class="col-md-6">
-            <label for="AgeYears" class="form-label">
-              <i class="bi bi-calendar-event text-primary me-1"></i> Property Age (Years)
-            </label>
-            <input 
-              type="number" 
-              class="form-control" 
-              id="AgeYears" 
-              name="AgeYears" 
-              placeholder="e.g. 10" 
-              min="0" 
-              max="120" 
-              step="1" 
-              value="{{ form_data.AgeYears if form_data else '8' }}" 
-              required
-            >
-          </div>
+            <!-- Right Side: Prediction Form -->
+            <div class="col-lg-6">
+                <div class="hero-card p-4 p-md-5">
+                    <h3 class="fw-bold mb-1 text-dark">
+                        <i class="fa-solid fa-calculator text-primary me-2"></i>House Price Predictor
+                    </h3>
+                    <p class="text-muted mb-4 small">Fill in the property details to calculate the estimated price.</p>
 
-          <!-- Bedrooms Input -->
-          <div class="col-md-6">
-            <label for="Bedrooms" class="form-label">
-              <i class="bi bi-door-open text-primary me-1"></i> Bedrooms
-            </label>
-            <input 
-              type="number" 
-              class="form-control" 
-              id="Bedrooms" 
-              name="Bedrooms" 
-              placeholder="e.g. 3" 
-              min="1" 
-              max="12" 
-              step="1" 
-              value="{{ form_data.Bedrooms if form_data else '3' }}" 
-              required
-            >
-          </div>
+                    <form action="/predict" method="POST">
+                        <div class="row g-3">
+                            
+                            <!-- SqFt -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-ruler-combined me-1"></i> Area (SqFt)</label>
+                                <input type="number" step="any" name="SqFt" class="form-control" placeholder="e.g. 2400" value="{{ form_data.SqFt if form_data else '' }}" required>
+                            </div>
 
-          <!-- Bathrooms Input -->
-          <div class="col-md-6">
-            <label for="Bathrooms" class="form-label">
-              <i class="bi bi-droplet-half text-primary me-1"></i> Bathrooms
-            </label>
-            <input 
-              type="number" 
-              class="form-control" 
-              id="Bathrooms" 
-              name="Bathrooms" 
-              placeholder="e.g. 2.5" 
-              min="1" 
-              max="10" 
-              step="0.5" 
-              value="{{ form_data.Bathrooms if form_data else '2' }}" 
-              required
-            >
-          </div>
+                            <!-- Bedrooms -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-bed me-1"></i> Bedrooms</label>
+                                <input type="number" name="Bedrooms" class="form-control" placeholder="e.g. 3" value="{{ form_data.Bedrooms if form_data else '' }}" required>
+                            </div>
 
-          <!-- Neighborhood Dropdown -->
-          <div class="col-12">
-            <label for="Neighborhood" class="form-label">
-              <i class="bi bi-geo-alt text-primary me-1"></i> Neighborhood Location
-            </label>
-            <select class="form-select" id="Neighborhood" name="Neighborhood" required>
-              <option value="CityCenter" {% if form_data and form_data.Neighborhood == 'CityCenter' %}selected{% endif %}>
-                CityCenter (High Density / Urban Core)
-              </option>
-              <option value="Suburbs" {% if not form_data or form_data.Neighborhood == 'Suburbs' %}selected{% endif %}>
-                Suburbs (Residential / Highly Sought After)
-              </option>
-              <option value="Rural" {% if form_data and form_data.Neighborhood == 'Rural' %}selected{% endif %}>
-                Rural (Spacious / Outskirts)
-              </option>
-            </select>
-          </div>
+                            <!-- Bathrooms -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-bath me-1"></i> Bathrooms</label>
+                                <input type="number" step="any" name="Bathrooms" class="form-control" placeholder="e.g. 2" value="{{ form_data.Bathrooms if form_data else '' }}" required>
+                            </div>
 
-          <!-- Submit Button -->
-          <div class="col-12 mt-4">
-            <button type="submit" class="btn btn-estimate w-100 d-flex align-items-center justify-content-center gap-2">
-              <i class="bi bi-calculator-fill"></i>
-              <span>Estimate Price</span>
-            </button>
-          </div>
+                            <!-- Age of Property -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-calendar-days me-1"></i> Age (Years)</label>
+                                <input type="number" step="any" name="AgeYears" class="form-control" placeholder="e.g. 5" value="{{ form_data.AgeYears if form_data else '' }}" required>
+                            </div>
+
+                            <!-- Neighborhood -->
+                            <div class="col-12">
+                                <label class="form-label fw-semibold"><i class="fa-solid fa-location-dot me-1"></i> Neighborhood</label>
+                                <select name="Neighborhood" class="form-select" required>
+                                    <option value="CityCenter" {{ 'selected' if form_data and form_data.Neighborhood == 'CityCenter' else '' }}>City Center</option>
+                                    <option value="Suburbs" {{ 'selected' if form_data and form_data.Neighborhood == 'Suburbs' else 'selected' }}>Suburbs</option>
+                                    <option value="Rural" {{ 'selected' if form_data and form_data.Neighborhood == 'Rural' else '' }}>Rural</option>
+                                </select>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-predict w-100">
+                                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Predict Price
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                    <!-- Prediction Result Display -->
+                    {% if prediction_text %}
+                        <div class="result-box mt-4">
+                            <h6 class="text-uppercase tracking-wider opacity-75 mb-1">Estimated Valuation</h6>
+                            <h2 class="fw-bold display-6 mb-0">{{ prediction_text }}</h2>
+                        </div>
+                    {% endif %}
+
+                    {% if error_text %}
+                        <div class="alert alert-danger mt-4 rounded-3" role="alert">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>{{ error_text }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
 
         </div>
-      </form>
     </div>
 
-    <!-- Info Footer Card -->
-    <div class="mt-4 text-center text-muted small">
-      <div class="d-flex flex-wrap justify-content-center gap-2 mb-2">
-        <span class="feature-badge"><i class="bi bi-shield-check me-1"></i> SimpleImputer & StandardScaler</span>
-        <span class="feature-badge"><i class="bi bi-tags me-1"></i> OneHotEncoder</span>
-        <span class="feature-badge"><i class="bi bi-diagram-3 me-1"></i> Scikit-Learn Pipeline</span>
-      </div>
-      <p class="mb-0">Designed for seamless deployment on Render using Gunicorn & Flask</p>
-    </div>
-
-  </main>
-
-  <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
