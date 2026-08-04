@@ -9,105 +9,226 @@
     <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --ambient-glow-1: #6366f1;
+            --ambient-glow-2: #a855f7;
+            --ambient-glow-3: #ec4899;
+            --glass-border: rgba(255, 255, 255, 0.22);
+            --glass-card-bg: rgba(255, 255, 255, 0.12);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #090d16;
             min-height: 100vh;
-            color: #ffffff;
+            color: var(--text-primary);
+            position: relative;
+            overflow-x: hidden;
         }
 
-        .navbar {
-            background: rgba(15, 32, 39, 0.85);
-            backdrop-filter: blur(10px);
+        /* Ambient Light Glow Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            opacity: 0.6;
+            animation: floatGlow 10s ease-in-out infinite alternate;
         }
 
-        .hero-card {
-            background: rgba(255, 255, 255, 0.95);
-            color: #2c3e50;
-            border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        .orb-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--ambient-glow-1); }
+        .orb-2 { bottom: -15%; right: -10%; width: 550px; height: 550px; background: var(--ambient-glow-2); }
+        .orb-3 { top: 30%; left: 40%; width: 400px; height: 400px; background: var(--ambient-glow-3); opacity: 0.3; }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+
+        /* Glass Navbar */
+        .navbar-glass {
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .container { position: relative; z-index: 2; }
+
+        /* Main Glass Card */
+        .glass-card {
+            background: var(--glass-card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
             overflow: hidden;
         }
 
-        .carousel-item img {
-            height: 480px;
-            object-fit: cover;
-            border-radius: 15px;
+        /* Carousel Glass Styling */
+        .carousel-glass {
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
 
-        .carousel-caption {
-            background: rgba(0, 0, 0, 0.55);
-            backdrop-filter: blur(5px);
-            border-radius: 10px;
-            padding: 15px;
+        .carousel-item img { height: 520px; object-fit: cover; filter: brightness(0.85); }
+
+        .carousel-caption-glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 20px;
+            bottom: 25px;
+            left: 10%; right: 10%;
         }
 
-        .form-control, .form-select {
-            border-radius: 10px;
-            padding: 12px 15px;
-            border: 1px solid #ced4da;
+        /* Inputs Styling */
+        .form-label { color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; }
+
+        .form-control-glass, .form-select-glass {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 12px 16px;
             font-size: 0.95rem;
-        }
-
-        .form-control:focus, .form-select:focus {
-            box-shadow: 0 0 0 0.25rem rgba(41, 128, 185, 0.25);
-            border-color: #2980b9;
-        }
-
-        .btn-predict {
-            background: linear-gradient(135deg, #11998e, #38ef7d);
-            border: none;
-            color: #fff;
-            font-weight: 600;
-            padding: 14px;
-            border-radius: 10px;
-            font-size: 1.1rem;
             transition: all 0.3s ease;
         }
 
-        .btn-predict:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.4);
-            color: #fff;
-        }
+        .form-control-glass::placeholder { color: rgba(255, 255, 255, 0.4); }
 
-        .result-box {
-            background: linear-gradient(135deg, #2980b9, #6dd5fa);
+        .form-control-glass:focus, .form-select-glass:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
             color: #ffffff;
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(41, 128, 185, 0.3);
-            animation: fadeIn 0.6s ease-in-out;
+            outline: none;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .form-select-glass option { background: #0f172a; color: #ffffff; }
+
+        /* Button */
+        .btn-glass-glow {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.85), rgba(168, 85, 247, 0.85));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            font-weight: 600;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-glass-glow:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 1), rgba(168, 85, 247, 1));
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.6);
+            color: #ffffff;
+        }
+
+        /* NEW REDESIGNED RESULT DISPLAY UI */
+        .valuation-badge-container {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(99, 102, 241, 0.25));
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 22px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(168, 85, 247, 0.3);
+            animation: pulseGlow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .valuation-badge-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            animation: shine 3s infinite;
+        }
+
+        .price-highlight {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+        }
+
+        .badge-pill {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #e9d5ff;
+        }
+
+        .error-badge-container {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(248, 113, 113, 0.4);
+            border-radius: 18px;
+            padding: 16px 20px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: pulseGlow 0.5s ease-out;
+        }
+
+        @keyframes shine {
+            100% { left: 100%; }
+        }
+
+        @keyframes pulseGlow {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <!-- Ambient Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar navbar-dark navbar-glass sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">
-                <i class="fa-solid fa-house-chimney me-2 text-warning"></i>RealEstate ML Predictor
+            <a class="navbar-brand fw-bold fs-4 d-flex align-items-center" href="#">
+                <i class="fa-solid fa-house-chimney-window me-2 text-warning"></i>
+                <span style="background: linear-gradient(135deg, #fff, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    PropValuate ML
+                </span>
             </a>
         </div>
     </nav>
 
-    <!-- Main Content -->
+    <!-- Main Section -->
     <div class="container my-5">
         <div class="row g-4 align-items-center">
             
-            <!-- Left Side: Sliding Images Carousel -->
+            <!-- Left Carousel -->
             <div class="col-lg-6">
-                <div id="propertyCarousel" class="carousel slide carousel-fade shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+                <div id="propertyCarousel" class="carousel slide carousel-fade carousel-glass" data-bs-ride="carousel">
                     <div class="carousel-indicators">
                         <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="0" class="active"></button>
                         <button type="button" data-bs-target="#propertyCarousel" data-bs-slide-to="1"></button>
@@ -116,24 +237,24 @@
                     
                     <div class="carousel-inner">
                         <div class="carousel-item active" data-bs-interval="3500">
-                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Modern Luxury House">
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5 class="fw-bold text-warning">Modern Architectural Villas</h5>
-                                <p class="small">Accurate valuation powered by Machine Learning.</p>
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Modern Architecture">
+                            <div class="carousel-caption carousel-caption-glass d-none d-md-block">
+                                <h5 class="fw-bold text-white mb-1">Architectural Excellence</h5>
+                                <p class="small text-white-50 mb-0">ML automated valuation based on property characteristics.</p>
                             </div>
                         </div>
                         <div class="carousel-item" data-bs-interval="3500">
                             <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Suburban Home">
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5 class="fw-bold text-warning">Suburban Living Spaces</h5>
-                                <p class="small">Evaluate property trends across different neighborhoods.</p>
+                            <div class="carousel-caption carousel-caption-glass d-none d-md-block">
+                                <h5 class="fw-bold text-white mb-1">Suburban Locality Analysis</h5>
+                                <p class="small text-white-50 mb-0">Real-time estimations formatted in Indian Currency.</p>
                             </div>
                         </div>
                         <div class="carousel-item" data-bs-interval="3500">
                             <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" class="d-block w-100" alt="Luxury Interior">
-                            <div class="carousel-caption d-none d-md-block">
-                                <h5 class="fw-bold text-warning">Smart Real Estate Insights</h5>
-                                <p class="small">Enter square footage, bedrooms, and age for instant results.</p>
+                            <div class="carousel-caption carousel-caption-glass d-none d-md-block">
+                                <h5 class="fw-bold text-white mb-1">Serialized Pipeline</h5>
+                                <p class="small text-white-50 mb-0">Fast predictions powered by Scikit-Learn pipelines.</p>
                             </div>
                         </div>
                     </div>
@@ -147,72 +268,71 @@
                 </div>
             </div>
 
-            <!-- Right Side: Prediction Form -->
+            <!-- Right Form -->
             <div class="col-lg-6">
-                <div class="hero-card p-4 p-md-5">
-                    <h3 class="fw-bold mb-1 text-dark">
-                        <i class="fa-solid fa-calculator text-primary me-2"></i>House Price Predictor
+                <div class="glass-card p-4 p-md-5">
+                    <h3 class="fw-bold mb-1 text-white">
+                        <i class="fa-solid fa-calculator text-warning me-2"></i>Calculate Valuation
                     </h3>
-                    <p class="text-muted mb-4 small">Fill in the property details to calculate the estimated price.</p>
+                    <p class="text-white-50 mb-4 small">Enter parameters to evaluate market value.</p>
 
                     <form action="/predict" method="POST">
                         <div class="row g-3">
-                            
-                            <!-- SqFt -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold"><i class="fa-solid fa-ruler-combined me-1"></i> Area (SqFt)</label>
-                                <input type="number" step="any" name="SqFt" class="form-control" placeholder="e.g. 2400" value="{{ form_data.SqFt if form_data else '' }}" required>
+                                <label class="form-label"><i class="fa-solid fa-ruler-combined me-1"></i> Area (SqFt)</label>
+                                <input type="number" step="any" name="SqFt" class="form-control form-control-glass" placeholder="e.g. 2400" value="{{ form_data.SqFt if form_data else '' }}" required>
                             </div>
 
-                            <!-- Bedrooms -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold"><i class="fa-solid fa-bed me-1"></i> Bedrooms</label>
-                                <input type="number" name="Bedrooms" class="form-control" placeholder="e.g. 3" value="{{ form_data.Bedrooms if form_data else '' }}" required>
+                                <label class="form-label"><i class="fa-solid fa-bed me-1"></i> Bedrooms</label>
+                                <input type="number" name="Bedrooms" class="form-control form-control-glass" placeholder="e.g. 3" value="{{ form_data.Bedrooms if form_data else '' }}" required>
                             </div>
 
-                            <!-- Bathrooms -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold"><i class="fa-solid fa-bath me-1"></i> Bathrooms</label>
-                                <input type="number" step="any" name="Bathrooms" class="form-control" placeholder="e.g. 2" value="{{ form_data.Bathrooms if form_data else '' }}" required>
+                                <label class="form-label"><i class="fa-solid fa-bath me-1"></i> Bathrooms</label>
+                                <input type="number" step="any" name="Bathrooms" class="form-control form-control-glass" placeholder="e.g. 2" value="{{ form_data.Bathrooms if form_data else '' }}" required>
                             </div>
 
-                            <!-- Age of Property -->
                             <div class="col-md-6">
-                                <label class="form-label fw-semibold"><i class="fa-solid fa-calendar-days me-1"></i> Age (Years)</label>
-                                <input type="number" step="any" name="AgeYears" class="form-control" placeholder="e.g. 5" value="{{ form_data.AgeYears if form_data else '' }}" required>
+                                <label class="form-label"><i class="fa-solid fa-calendar-days me-1"></i> Age (Years)</label>
+                                <input type="number" step="any" name="AgeYears" class="form-control form-control-glass" placeholder="e.g. 5" value="{{ form_data.AgeYears if form_data else '' }}" required>
                             </div>
 
-                            <!-- Neighborhood -->
                             <div class="col-12">
-                                <label class="form-label fw-semibold"><i class="fa-solid fa-location-dot me-1"></i> Neighborhood</label>
-                                <select name="Neighborhood" class="form-select" required>
+                                <label class="form-label"><i class="fa-solid fa-location-dot me-1"></i> Locality / Neighborhood</label>
+                                <select name="Neighborhood" class="form-select form-select-glass" required>
                                     <option value="CityCenter" {{ 'selected' if form_data and form_data.Neighborhood == 'CityCenter' else '' }}>City Center</option>
                                     <option value="Suburbs" {{ 'selected' if form_data and form_data.Neighborhood == 'Suburbs' else 'selected' }}>Suburbs</option>
                                     <option value="Rural" {{ 'selected' if form_data and form_data.Neighborhood == 'Rural' else '' }}>Rural</option>
                                 </select>
                             </div>
 
-                            <!-- Submit Button -->
                             <div class="col-12 mt-4">
-                                <button type="submit" class="btn btn-predict w-100">
-                                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Predict Price
+                                <button type="submit" class="btn btn-glass-glow w-100">
+                                    <i class="fa-solid fa-chart-line me-2"></i>Estimate Valuation
                                 </button>
                             </div>
-
                         </div>
                     </form>
 
-                    <!-- Prediction Result Display -->
+                    <!-- REDESIGNED VALUATION RESULT CARD -->
                     {% if prediction_text %}
-                        <div class="result-box mt-4">
-                            <h6 class="text-uppercase tracking-wider opacity-75 mb-1">Estimated Valuation</h6>
-                            <h2 class="fw-bold display-6 mb-0">{{ prediction_text }}</h2>
+                        <div class="valuation-badge-container mt-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="badge-pill">Estimated Market Value</span>
+                                <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                            </div>
+                            <div class="price-highlight">{{ prediction_text }}</div>
+                            <div class="text-white-50 small mt-1">
+                                <i class="fa-solid fa-circle-info me-1"></i>Calculated dynamically based on real estate parameters.
+                            </div>
                         </div>
                     {% endif %}
 
                     {% if error_text %}
-                        <div class="alert alert-danger mt-4 rounded-3" role="alert">
-                            <i class="fa-solid fa-triangle-exclamation me-2"></i>{{ error_text }}
+                        <div class="error-badge-container mt-4">
+                            <i class="fa-solid fa-circle-exclamation fs-5 text-danger"></i>
+                            <div class="small fw-semibold">{{ error_text }}</div>
                         </div>
                     {% endif %}
 
@@ -222,7 +342,6 @@
         </div>
     </div>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
